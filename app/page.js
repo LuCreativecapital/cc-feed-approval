@@ -80,7 +80,7 @@ export default function Page() {
       if (!r.ok) throw new Error(d.error);
       setPosts((ps) => ps.map((p) => (p.id === d.id ? { ...p, status: d.status, feedback: d.feedback } : p)));
       setAsking(false); setFb("");
-      flash(action === "approve" ? "✓ Aprobado" : "✓ Feedback enviado");
+      flash(action === "approve" ? "✓ Aprobado" : action === "unapprove" ? "Aprobación quitada" : "✓ Feedback enviado");
       if (action === "approve") setTimeout(close, 700);
     } catch (e) { flash("No se pudo guardar"); }
     setBusy(false);
@@ -160,7 +160,11 @@ export default function Page() {
             {open.feedback && <div className="fb">{open.feedback}</div>}
             <div className="actions">
               <button className="btn" disabled={busy} onClick={() => setAsking(true)}>✎ Pedir cambios</button>
-              <button className="btn primary" disabled={busy || open.status === "Approved"} onClick={() => act("approve")}>✓ {open.status === "Approved" ? "Aprobado" : "Aprobar"}</button>
+              {open.status === "Approved" ? (
+                <button className="btn undo" disabled={busy} onClick={() => act("unapprove")}>↺ Quitar aprobación</button>
+              ) : (
+                <button className="btn primary" disabled={busy} onClick={() => act("approve")}>✓ Aprobar</button>
+              )}
             </div>
           </div>
         </div>

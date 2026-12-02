@@ -103,3 +103,8 @@
 .ct h1{font-size:clamp(26px,3vw,34px);margin:12px 0 4px;letter-spacing:-.03em}
 .ct-tagline{font-size:13.5px;margin:0}
 .ct-av{width:76px;height:76px}
+.ct-card{min-width:0}
+.ct-cap{flex-direction:column;gap:1px}
+.ct-cap b{display:block}
+.ct-cap span{font-size:12px}
+@media(max-width:520px){.ct-tabs .r .loc{font-size:12.5px}.ct-cap{padding:6px 2px 8px;font-size:12.5px}}

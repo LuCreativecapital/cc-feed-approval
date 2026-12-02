@@ -110,7 +110,7 @@ export default function Contra() {
 
       {shown.length === 0 && <div className="ct-empty">No hay proyectos acá.</div>}
       <div className="ct-grid">
-        {shown.slice(0, limit).map((p) => (
+        {shown.map((p) => (
           <button key={p.id} className="ct-card" onClick={() => setOpenId(p.id)}>
             <div className="ct-thumb">
               {p.image ? <img src={p.image} alt="" /> : <div className="ph">{p.title}</div>}
@@ -120,15 +120,6 @@ export default function Contra() {
           </button>
         ))}
       </div>
-
-      {shown.length > 8 && (
-        <div className="ct-more">
-          <span>{Math.min(limit, shown.length)} de {shown.length}</span>
-          {limit < shown.length
-            ? <button className="ct-btn ghost sm" onClick={() => setLimit((l) => l + 8)}>Mostrar más</button>
-            : <button className="ct-btn ghost sm" onClick={() => setLimit(8)}>Mostrar menos</button>}
-        </div>
-      )}
 
       {open && (
         <div className="ct-back" onClick={(e) => e.target === e.currentTarget && close()}>

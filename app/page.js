@@ -72,9 +72,7 @@ export default function Page() {
           <div key={h.label} className="hl"><i style={{ background: h.color }} />{h.label}</div>
         ))}
       </div>
-      <div className="tabs">
-        <span className="on">▦</span><span>▷</span><span>⟲</span><span>◎</span>
-      </div>
+      <div className="divider" />
       {pending > 0 && <div className="pending">{pending} {pending === 1 ? "post" : "posts"} para revisar</div>}
       {posts.length === 0 && <div className="empty">Todavía no hay posts.</div>}
       <div className="grid">

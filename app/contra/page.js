@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { CONTRA as C } from "../../lib/profile";
 import "./contra.css";
+import StatusFilter, { applyFilter } from "../../lib/StatusFilter";
 
 const LABEL = { "Draft": "Borrador", "In review": "Pendiente", "Changes requested": "Revisión", "Approved": "Aprobado", "Scheduled": "Programado", "Posted": "Publicado" };
 const short = (s) => s.split(" ")[0];
@@ -33,8 +34,7 @@ export default function Contra() {
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
   const [spin, setSpin] = useState(false);
-  const [tab, setTab] = useState("all");
-  const [limit, setLimit] = useState(8);
+  const [filter, setFilter] = useState("all");
   const key = typeof window !== "undefined" ? new URLSearchParams(location.search).get("key") : null;
   const qs = (extra) => { const u = new URLSearchParams(extra); if (key) u.set("key", key); return "?" + u.toString(); };
 
@@ -75,9 +75,7 @@ export default function Contra() {
   if (err && !posts) return <div className="ct ct-empty">No se pudo cargar el feed. {err}</div>;
   if (!posts) return <div className="ct ct-empty">Cargando…</div>;
 
-  const pending = posts.filter((p) => p.status === "In review" || p.status === "Changes requested").length;
-  const shown = tab === "pending" ? posts.filter((p) => p.status === "In review" || p.status === "Changes requested")
-    : tab === "approved" ? posts.filter((p) => ["Approved", "Scheduled", "Posted"].includes(p.status)) : posts;
+  const shown = applyFilter(posts, filter);
 
   return (
     <div className="ct">
@@ -101,11 +99,7 @@ export default function Contra() {
       </nav>
 
       <div className="ct-toolbar">
-        <div className="ct-seg">
-          {[["all", "Todos"], ["pending", `Pendientes${pending ? ` · ${pending}` : ""}`], ["approved", "Aprobados"]].map(([k, t]) => (
-            <button key={k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setLimit(8); }}>{t}</button>
-          ))}
-        </div>
+        <StatusFilter value={filter} onChange={setFilter} posts={posts} />
       </div>
 
       {shown.length === 0 && <div className="ct-empty">No hay proyectos acá.</div>}

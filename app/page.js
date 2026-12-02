@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PROFILE as P } from "../lib/profile";
+import StatusFilter, { applyFilter } from "../lib/StatusFilter";
 
 const Avatar = ({ size }) => (
   <img className="avatar" src="/avatar.jpg" alt="" style={{ width: size, height: size }} />
@@ -63,6 +64,7 @@ export default function Page() {
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
   const [spin, setSpin] = useState(false);
+  const [filter, setFilter] = useState("all");
   const key = typeof window !== "undefined" ? new URLSearchParams(location.search).get("key") : null;
   const q = key ? `?key=${encodeURIComponent(key)}` : "";
 
@@ -130,10 +132,13 @@ export default function Page() {
       </div>
       <div className="pbtns"><span>Siguiendo</span><span>Mensaje</span></div>
       <div className="divider" />
-      {pending > 0 && <div className="pending"><i />{pending} {pending === 1 ? "post pendiente" : "posts pendientes"} de aprobación</div>}
-      {posts.length === 0 && <div className="empty">Todavía no hay posts.</div>}
+      <div className="ig-tools">
+        {pending > 0 ? <div className="pending"><i />{pending} {pending === 1 ? "post pendiente" : "posts pendientes"} de aprobación</div> : <span />}
+        <StatusFilter value={filter} onChange={setFilter} posts={posts} />
+      </div>
+      {applyFilter(posts, filter).length === 0 && <div className="empty">{posts.length ? "No hay posts con ese estado." : "Todavía no hay posts."}</div>}
       <div className="grid">
-        {posts.map((p) => (
+        {applyFilter(posts, filter).map((p) => (
           <button key={p.id} className="cell" onClick={() => setOpenId(p.id)} title={p.title}>
             {p.image ? <img src={p.image} alt={p.title} /> : null}
             {p.images?.length > 1 && <span className="multi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 21H5a2 2 0 0 1-2-2V7"/></svg></span>}

@@ -92,3 +92,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 @media(max-width:420px){.profile{gap:14px}.stats{gap:10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chip.filelink{gap:5px;color:var(--blue);background:#eaf3fe;text-decoration:none;margin-left:auto}.chip.filelink svg{width:13px;height:13px;stroke-width:2}.chip.filelink:hover{background:#dcecfd}
+.ig-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.ig-tools .pending{margin:0}
+.sf{position:relative;display:inline-flex;align-items:center}
+.sf select{appearance:none;-webkit-appearance:none;height:32px;padding:0 30px 0 12px;border:0;border-radius:10px;background:#f2f2f4;font:500 13px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:#1d1d1f;cursor:pointer;outline:none}
+.sf select:hover{background:#ebebef}
+.sf select:focus-visible{box-shadow:0 0 0 3px rgba(0,113,227,.22)}
+.sf svg{position:absolute;right:9px;width:14px;height:14px;fill:none;stroke:#6e6e73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}

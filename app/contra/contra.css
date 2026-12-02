@@ -98,3 +98,8 @@
 @media(max-width:520px){.ct{padding:14px}.ct-stats{gap:4px 14px;padding:10px 12px}.ct-stats b{font-size:17px}.ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-tabs .l span:nth-child(n+3){display:none}.ct-actions{justify-content:stretch}.ct-actions .ct-btn{flex:1;padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.ct *{animation:none!important;transition:none!important}}
 .ct-more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px;color:var(--sub);font-size:13px}
+/* simplified hero */
+.ct-hero{display:block;margin-bottom:22px}
+.ct h1{font-size:clamp(26px,3vw,34px);margin:12px 0 4px;letter-spacing:-.03em}
+.ct-tagline{font-size:13.5px;margin:0}
+.ct-av{width:76px;height:76px}

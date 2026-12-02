@@ -89,22 +89,6 @@ export default function Contra() {
           </div>
           <h1>{C.name}</h1>
           <p className="ct-tagline">{C.tagline}</p>
-          <div className="ct-ctas">
-            <span className="ct-msg">Message <b /></span>
-            <span className="ct-round">{I.chart}</span>
-            <span className="ct-round">{I.share}</span>
-          </div>
-          <div className="ct-stats">
-            <div><b>{C.earned}</b><span>Earned</span></div>
-            <div><b>{C.hired}</b><span>Hired</span></div>
-            <div><b><span className="st">{I.star}</span>{C.rating}</b><span>Rating</span></div>
-            <div><b>{C.followers}</b><span>Followers</span></div>
-          </div>
-          <div className="ct-expert"><span className="fr">F</span>{C.expert}</div>
-        </div>
-        <div className="ct-banner">
-          <div className="grad" />
-          <div className="band">{C.banner} <b>● CREATIVECAPITAL</b></div>
         </div>
       </section>
 

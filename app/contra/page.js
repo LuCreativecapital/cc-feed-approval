@@ -34,6 +34,7 @@ export default function Contra() {
   const [toast, setToast] = useState("");
   const [spin, setSpin] = useState(false);
   const [tab, setTab] = useState("all");
+  const [limit, setLimit] = useState(8);
   const key = typeof window !== "undefined" ? new URLSearchParams(location.search).get("key") : null;
   const qs = (extra) => { const u = new URLSearchParams(extra); if (key) u.set("key", key); return "?" + u.toString(); };
 
@@ -118,14 +119,14 @@ export default function Contra() {
       <div className="ct-toolbar">
         <div className="ct-seg">
           {[["all", "Todos"], ["pending", `Pendientes${pending ? ` · ${pending}` : ""}`], ["approved", "Aprobados"]].map(([k, t]) => (
-            <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{t}</button>
+            <button key={k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setLimit(8); }}>{t}</button>
           ))}
         </div>
       </div>
 
       {shown.length === 0 && <div className="ct-empty">No hay proyectos acá.</div>}
       <div className="ct-grid">
-        {shown.map((p) => (
+        {shown.slice(0, limit).map((p) => (
           <button key={p.id} className="ct-card" onClick={() => setOpenId(p.id)}>
             <div className="ct-thumb">
               {p.image ? <img src={p.image} alt="" /> : <div className="ph">{p.title}</div>}
@@ -135,6 +136,15 @@ export default function Contra() {
           </button>
         ))}
       </div>
+
+      {shown.length > 8 && (
+        <div className="ct-more">
+          <span>{Math.min(limit, shown.length)} de {shown.length}</span>
+          {limit < shown.length
+            ? <button className="ct-btn ghost sm" onClick={() => setLimit((l) => l + 8)}>Mostrar más</button>
+            : <button className="ct-btn ghost sm" onClick={() => setLimit(8)}>Mostrar menos</button>}
+        </div>
+      )}
 
       {open && (
         <div className="ct-back" onClick={(e) => e.target === e.currentTarget && close()}>

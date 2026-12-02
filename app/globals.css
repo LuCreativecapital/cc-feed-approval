@@ -91,3 +91,4 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(28,28,30,.86);backdrop-filter:blur(14px);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;z-index:20;animation:rise .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media(max-width:420px){.profile{gap:14px}.stats{gap:10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip.filelink{gap:5px;color:var(--blue);background:#eaf3fe;text-decoration:none;margin-left:auto}.chip.filelink svg{width:13px;height:13px;stroke-width:2}.chip.filelink:hover{background:#dcecfd}

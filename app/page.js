@@ -18,6 +18,7 @@ const Ic = {
   undo: <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>,
   refresh: <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>,
   close: <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>,
+  folder: <svg viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>,
   link: <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>,
 };
 const Tag = ({ status, solid }) => <span className={`tag ${solid ? "solid" : ""} s-${short(status)}`}><i />{label(status)}</span>;
@@ -166,6 +167,9 @@ export default function Page() {
             <div className="chips">
               <Tag status={open.status} solid />
               <span className="chip fmt">{open.format}</span>
+              {open.files && /^https:\/\//.test(open.files) && (
+                <a className="chip filelink" href={open.files} target="_blank" rel="noopener noreferrer">{Ic.folder}Ver archivos</a>
+              )}
             </div>
             {open.feedback && <div className="fb">{open.feedback}</div>}
             <div className="actions">

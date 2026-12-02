@@ -1,5 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { PROFILE as P } from "../lib/profile";
+
+const Avatar = ({ size }) => (
+  <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.3 }}><span>C.C</span></div>
+);
 
 const short = (s) => s.split(" ")[0];
 
@@ -44,7 +49,33 @@ export default function Page() {
 
   return (
     <div className="wrap">
-      <div className="head"><b>Feed preview</b><span className="count">{pending} para revisar</span></div>
+      <header className="profile">
+        <Avatar size={86} />
+        <div className="pinfo">
+          <div className="uname">{P.username} <span className="dots">···</span></div>
+          <div className="pname">{P.name}</div>
+          <div className="stats">
+            <span><b>{posts.length}</b> publicaciones</span>
+            <span><b>{P.followers}</b> seguidores</span>
+            <span><b>{P.following}</b> seguidos</span>
+          </div>
+        </div>
+      </header>
+      <div className="bio">
+        <div className="cat">{P.category}</div>
+        <div>{P.bio}</div>
+        <div className="plink">🔗 {P.link}</div>
+      </div>
+      <div className="pbtns"><span>Siguiendo ⌄</span><span>Mensaje</span></div>
+      <div className="hls">
+        {P.highlights.map((h) => (
+          <div key={h.label} className="hl"><i style={{ background: h.color }} />{h.label}</div>
+        ))}
+      </div>
+      <div className="tabs">
+        <span className="on">▦</span><span>▷</span><span>⟲</span><span>◎</span>
+      </div>
+      {pending > 0 && <div className="pending">{pending} {pending === 1 ? "post" : "posts"} para revisar</div>}
       {posts.length === 0 && <div className="empty">Todavía no hay posts.</div>}
       <div className="grid">
         {posts.map((p) => (
@@ -58,10 +89,10 @@ export default function Page() {
       {open && (
         <div className="back" onClick={(e) => e.target === e.currentTarget && close()}>
           <div className="phone">
-            <div className="ph-top"><span className="av" />creativecapital<button className="close" onClick={close}>×</button></div>
+            <div className="ph-top"><Avatar size={28} />{P.username}<button className="close" onClick={close}>×</button></div>
             {open.image && <img src={open.image} alt={open.title} />}
             <div className="icons">♡ ◯ ➤</div>
-            <div className="cap"><b>creativecapital</b>{open.caption}</div>
+            <div className="cap"><b>{P.username}</b>{open.caption}</div>
             <div className="meta">{open.format}{open.date ? ` · ${open.date}` : ""} · {open.status}</div>
             {open.feedback && <div className="fb">Último feedback: {open.feedback}</div>}
             {mode === "changes" ? (

@@ -28,7 +28,7 @@ textarea{width:calc(100% - 24px);margin:0 12px;min-height:80px;padding:8px;borde
 .empty,.err{padding:40px 0;text-align:center;color:#888}
 /* Profile header */
 .wrap{max-width:560px}
-.avatar{border-radius:50%;border:1px solid #dbdbdb;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.avatar{border-radius:50%;border:1px solid #dbdbdb;background:#fff;flex:none;object-fit:cover;aspect-ratio:1}
 .avatar span{font-weight:900;letter-spacing:-.04em;border:.12em solid #111;border-radius:999px;padding:.08em .32em;line-height:1}
 .profile{display:flex;gap:22px;align-items:center;margin:8px 0 12px}
 .uname{font-size:18px;font-weight:700}.dots{font-weight:400;margin-left:4px}

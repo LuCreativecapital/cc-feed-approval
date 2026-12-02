@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { PROFILE as P } from "../lib/profile";
 
 const Avatar = ({ size }) => (
-  <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.3 }}><span>C.C</span></div>
+  <img className="avatar" src="/avatar.jpg" alt="" style={{ width: size, height: size }} />
 );
 
 const short = (s) => s.split(" ")[0];

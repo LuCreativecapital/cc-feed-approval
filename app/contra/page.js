@@ -135,7 +135,7 @@ export default function Contra() {
           <article className="ct-sheet">
             <header className="ct-sh-top">
               <img src="/avatar.jpg" alt="" className="mini" />
-              <div className="who"><b>{C.name}</b><span>{fmtDate(open.date)} · {open.format}</span></div>
+              <div className="who"><b>{C.name}</b><span>{fmtDate(open.date)}</span></div>
               <button className="ct-x" onClick={close} aria-label="Cerrar">{I.close}</button>
             </header>
             <div className="ct-sh-body">
